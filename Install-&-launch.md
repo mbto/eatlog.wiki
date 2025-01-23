@@ -1,0 +1,1 @@
+* [Install on hosting](https://github.com/mbto/eatlog/wiki/Install-on-hosting)
