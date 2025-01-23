@@ -1,19 +1,24 @@
-![изображение](https://github.com/user-attachments/assets/e1ae3bde-50c2-4aeb-9ca4-d8b25c0c7610)
+![изображение](https://github.com/user-attachments/assets/3d7bcf5d-322e-479e-ba91-c1ad85de1561)
+
 ***
 
-![изображение](https://github.com/user-attachments/assets/1428bc82-3642-4876-8681-b7989eff9457)
+![изображение](https://github.com/user-attachments/assets/b70b48ee-70b0-4bb9-ab4d-d77a5718c057)
+
 ***
 
-![изображение](https://github.com/user-attachments/assets/6d25db57-ca36-408e-9cf5-86a9316d6b9c)
+![изображение](https://github.com/user-attachments/assets/44586663-f4b2-47ed-92a0-209eb7d1ff55)
+
 ***
 
-![изображение](https://github.com/user-attachments/assets/97d3ebd9-c769-4085-84fe-189d51e426ec)
+![изображение](https://github.com/user-attachments/assets/f4506697-13aa-40de-b5dd-d2257b4dc2fe)
+
 ***
 
-![изображение](https://github.com/user-attachments/assets/6d7d3ac8-dbf7-4360-93a0-3215fbca7272)
-
+![изображение](https://github.com/user-attachments/assets/e9c49fec-452a-412f-8356-36bb37a57bf8)
 
 ***
 You can Copy products from other users in your Store:
 
-![изображение](https://github.com/user-attachments/assets/09c66482-5e62-4e37-8a6a-f60453e335d5)
+![изображение](https://github.com/user-attachments/assets/428258ba-d84c-43cf-843f-734ecdb3a915)
+
+
