@@ -41,7 +41,7 @@ or
 #!/bin/bash
 java -jar /opt/eatlog/eatlog.jar --spring.config.location=/opt/eatlog/application.yml --logging.file.name=/opt/eatlog/logs/eatlog.log
 ```
-or
+or /etc/systemd/system/eatlog.service
 ```
 [Unit]
 Description=eatlog java app
