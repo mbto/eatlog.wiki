@@ -28,6 +28,7 @@ eatlog:
     password: eatlog (or yours)
 ...
 ```
+Put GeoLite2-City.mmdb (from MaxMind GeoLite2 database or "google mirrors"): to /etc/nginx/geoip/GeoLite2-City.mmdb
 
 * Create launch script:
 
