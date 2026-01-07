@@ -11,15 +11,21 @@ Windows:
 ```
 
 * Download eatlog from [releases](https://github.com/mbto/eatlog/releases) (.jar)
-* Download config file `application.properties` from https://raw.githubusercontent.com/mbto/eatlog/master/src/main/resources/application.properties
+* Download config file `application.yml` from https://raw.githubusercontent.com/mbto/eatlog/master/src/main/resources/application.yml
 
-* Configure values in `application.properties` as you need:
+* Configure values in `application.yml` as you need:
 ```
-eatlog.datasource.jdbcUrl=jdbc:mysql://127.0.0.1:3306/
-eatlog.datasource.username=eatlog
-eatlog.datasource.password=eatlog (or yours)
-server.servlet.context-path=/
-server.port=8080
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+eatlog:
+  datasource:
+    jdbcUrl: jdbc:mysql://127.0.0.1:3306/eatlog
+    schema: eatlog
+    username: eatlog
+    password: eatlog (or yours)
 ...
 ```
 
@@ -28,28 +34,43 @@ server.port=8080
 Unix - launch.sh:
 ```
 #!/bin/bash
-java -jar /opt/eatlog/eatlog.jar --spring.config.location=/opt/eatlog/application.properties >> /opt/eatlog/logs/eatlog.log 2>&1
+java -jar /opt/eatlog/eatlog.jar --spring.config.location=/opt/eatlog/application.yml >> /opt/eatlog/logs/eatlog.log 2>&1
 ```
 or
 ```
 #!/bin/bash
-java -jar /opt/eatlog/eatlog.jar --spring.config.location=/opt/eatlog/application.properties --logging.file=/opt/eatlog/logs/eatlog.log
+java -jar /opt/eatlog/eatlog.jar --spring.config.location=/opt/eatlog/application.yml --logging.file.name=/opt/eatlog/logs/eatlog.log
+```
+or
+```
+[Unit]
+Description=eatlog java app
+After=mysql.service
+
+[Service]
+WorkingDirectory=/opt/eatlog/
+ExecStart=/usr/lib/jvm/jdk-25/bin/java -jar /opt/eatlog/eatlog.jar --spring.config.location=/opt/eatlog/application.yml --logging.file.name=/opt/eatlog/logs/eatlog.log
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
 ```
 Windows - launch.bat:
 ```
 @echo off
-start "eatlog" "C:\Program Files\Java\jdk-19\bin\java.exe" -jar C:\eatlog\eatlog.jar --spring.config.location=C:\eatlog\application.properties --logging.file=C:\eatlog\logs\eatlog.log
+start "eatlog" "C:\Program Files\Java\jdk-25\bin\java.exe" -jar C:\eatlog\eatlog.jar --spring.config.location=C:\eatlog\application.yml --logging.file.name=C:\eatlog\logs\eatlog.log
 exit
 ```
 * Eatlog available at [http://yours_eatlog_domain/](http://yours_eatlog_domain/) (default is [http://127.0.0.1:8080/](http://127.0.0.1:8080/))
-* Create OAuth 2.0 Client ID at https://console.cloud.google.com/apis/credentials and fill **setting table**
+* Create OAuth 2.0 Client ID at https://oauth.yandex.ru/
+* Redirect URI is https://yours_eatlog_domain/account
+* Fill **setting table**:
 ```
-google_client_id	383....
-google_client_secret	GOC....
-google_callback		https://yours_eatlog_domain/account
-google_userinfo_url	https://www.googleapis.com/oauth2/v3/userinfo
+yandex_client_id
+yandex_client_secret
 ```
-* Log-in via Google for auto-create account and Logout at [https://yours_eatlog_domain/account](https://yours_eatlog_domain/account)
+* Log-in via Yandex for auto-create account and Logout at [https://yours_eatlog_domain/account](https://yours_eatlog_domain/account)
 * Go to MySQL manager, add json-roles in **account table (column roles)** to your account:
 ```
 ["admin", "owner"]
